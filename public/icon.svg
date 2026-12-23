@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1744b3"/>
+      <stop offset="100%" stop-color="#0b1f54"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Antennas -->
+  <line x1="158" y1="168" x2="118" y2="112" stroke="#e6eef9" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="114" cy="108" r="22" fill="#38bdf8"/>
+  <line x1="354" y1="168" x2="394" y2="112" stroke="#e6eef9" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="398" cy="108" r="22" fill="#38bdf8"/>
+  <!-- Helmet -->
+  <rect x="96" y="138" width="320" height="252" rx="110" fill="#e6eef9"/>
+  <rect x="114" y="154" width="284" height="220" rx="94" fill="#133688"/>
+  <!-- Visor -->
+  <rect x="138" y="206" width="236" height="148" rx="68" fill="#071436"/>
+  <!-- Golden Sun Forehead Emblem -->
+  <circle cx="256" cy="176" r="18" fill="#fbbf24"/>
+  <!-- Smiling Glowing Eyes -->
+  <path d="M174 268 Q200 236 226 268" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-linecap="round"/>
+  <path d="M286 268 Q312 236 338 268" fill="none" stroke="#7dd3fc" stroke-width="18" stroke-linecap="round"/>
+  <!-- Smiling Mouth -->
+  <path d="M214 312 Q256 348 298 312" fill="none" stroke="#fda4af" stroke-width="16" stroke-linecap="round"/>
+</svg>

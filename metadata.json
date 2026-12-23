@@ -1,0 +1,6 @@
+{
+  "name": "Pak Guru Asari",
+  "description": "Asisten Mengajar Robot Virtual 3D untuk Pendidikan Pancasila SMP Kelas 7–9 (Kurikulum Merdeka Fase D) dengan percakapan suara 2 arah real-time, penglihatan kamera langsung, slide presentasi otomatis, Dasbor Guru, dan penyimpanan riwayat sesi.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

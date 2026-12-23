@@ -1,0 +1,1112 @@
+{
+  "entities": {
+    "TeachingSession": {
+      "title": "TeachingSession",
+      "description": "Rekam sesi mengajar Pendidikan Pancasila SMP bersama Pak Guru Asari beserta hasil evaluasi berpikir kritis dan Taksonomi Bloom.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase Auth UID guru pemilik sesi.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterId": {
+          "type": "string",
+          "description": "ID bab Kurikulum Merdeka (mis. k7-bab1).",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterTitle": {
+          "type": "string",
+          "description": "Judul bab yang diajarkan.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Jenjang kelas SMP (7, 8, atau 9)."
+        },
+        "element": {
+          "type": "string",
+          "description": "Elemen Pendidikan Pancasila.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "taskMode": {
+          "type": "string",
+          "description": "Mode tugas robot saat sesi.",
+          "enum": ["materi_lengkap", "contoh_nyata", "diskusi_praktik", "ice_breaking"],
+          "maxLength": 40
+        },
+        "turnCount": {
+          "type": "integer",
+          "description": "Jumlah giliran percakapan terkumpul."
+        },
+        "transcriptPreview": {
+          "type": "string",
+          "description": "Ringkasan transkrip percakapan kelas.",
+          "maxLength": 2000
+        },
+        "criticalThinkingScore": {
+          "type": "integer",
+          "description": "Skor berpikir kritis 0 sampai 100."
+        },
+        "bloomCode": {
+          "type": "string",
+          "description": "Kode Taksonomi Bloom (C1-C6 atau N/A).",
+          "maxLength": 10
+        },
+        "bloomLabel": {
+          "type": "string",
+          "description": "Label lengkap Taksonomi Bloom.",
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "description": "Ringkasan evaluasi pedagogis sesi.",
+          "maxLength": 700
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Daftar kekuatan interaksi siswa (maks 6 item)."
+        },
+        "improvementAreas": {
+          "type": "array",
+          "description": "Daftar arahan pengembangan (maks 6 item)."
+        },
+        "pancasilaValues": {
+          "type": "array",
+          "description": "Nilai Pancasila yang tercermin (maks 6 item)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat sesi disimpan."
+        }
+      },
+      "required": [
+        "teacherId",
+        "chapterId",
+        "chapterTitle",
+        "grade",
+        "element",
+        "taskMode",
+        "turnCount",
+        "transcriptPreview",
+        "criticalThinkingScore",
+        "bloomCode",
+        "bloomLabel",
+        "summary",
+        "strengths",
+        "improvementAreas",
+        "pancasilaValues",
+        "createdAt"
+      ]
+    },
+    "AdminSchoolSettings": {
+      "title": "AdminSchoolSettings",
+      "description": "Pengaturan profil sekolah, tahun ajaran, dan preferensi asisten JOE milik admin Pak Guru Asari.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase Auth UID pemilik pengaturan admin.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "description": "Nama lengkap guru pengampu.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "schoolName": {
+          "type": "string",
+          "description": "Nama sekolah.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Mata pelajaran yang diampu.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "academicYear": {
+          "type": "string",
+          "description": "Tahun ajaran aktif (mis. 2025/2026).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "activeSemester": {
+          "type": "string",
+          "description": "Semester aktif berjalan.",
+          "enum": ["Ganjil", "Genap"],
+          "maxLength": 10
+        },
+        "announcement": {
+          "type": "string",
+          "description": "Catatan atau pengumuman kelas dari Pak Guru Asari.",
+          "maxLength": 300
+        },
+        "defaultSlideRole": {
+          "type": "string",
+          "description": "Peran bawaan robot JOE saat membuka slide.",
+          "enum": ["slide_assistant", "joe_presenter"],
+          "maxLength": 20
+        },
+        "autoSyncDefault": {
+          "type": "boolean",
+          "description": "Preferensi sinkronisasi otomatis slide."
+        },
+        "hideControlDockOnStart": {
+          "type": "boolean",
+          "description": "Sembunyikan papan kontrol bawah saat aplikasi dibuka."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil admin pertama kali dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat profil admin terakhir diperbarui."
+        }
+      },
+      "required": [
+        "teacherId",
+        "teacherName",
+        "schoolName",
+        "subjectName",
+        "academicYear",
+        "activeSemester",
+        "announcement",
+        "defaultSlideRole",
+        "autoSyncDefault",
+        "hideControlDockOnStart",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassRoster": {
+      "title": "ClassRoster",
+      "description": "Daftar kelas dan siswa SMPN 2 BIAU milik guru terautentikasi untuk presensi dan pemilihan siswa.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase Auth UID guru pemilik daftar kelas.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "description": "ID unik kelas (mis. kelas-7a).",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "description": "Nama kelas (mis. 7A, 8B, 9C).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Jenjang kelas SMP (7, 8, atau 9)."
+        },
+        "students": {
+          "type": "array",
+          "description": "Daftar siswa terbatas (maks 60 siswa per kelas)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat kelas pertama kali disimpan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat daftar kelas terakhir diperbarui."
+        }
+      },
+      "required": [
+        "teacherId",
+        "classId",
+        "className",
+        "grade",
+        "students",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Catatan presensi harian satu kelas berdasarkan tanggal WITA Sulawesi Tengah.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase Auth UID guru pemilik presensi.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "description": "ID kelas yang diabsen (mis. kelas-7a).",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "Tanggal presensi WITA dalam format YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "statuses": {
+          "type": "object",
+          "description": "Peta studentId ke status kehadiran (maks 60 siswa)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat catatan presensi dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat catatan presensi terakhir diperbarui."
+        }
+      },
+      "required": [
+        "teacherId",
+        "classId",
+        "date",
+        "statuses",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CharacterPointEvent": {
+      "title": "CharacterPointEvent",
+      "description": "Catatan poin keaktifan dan lencana karakter Profil Pelajar Pancasila untuk siswa SMPN 2 BIAU.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase Auth UID guru pencatat poin.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "description": "ID kelas siswa.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "description": "Nama kelas (mis. 7A).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "studentId": {
+          "type": "string",
+          "description": "ID siswa penerima poin.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Nama lengkap siswa.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "points": {
+          "type": "integer",
+          "description": "Jumlah poin yang diberikan (1 sampai 100)."
+        },
+        "badgeId": {
+          "type": "string",
+          "description": "ID lencana Profil Pelajar Pancasila.",
+          "enum": ["beriman", "berkebinekaan", "gotong_royong", "mandiri", "bernalar_kritis", "kreatif"],
+          "maxLength": 30
+        },
+        "reason": {
+          "type": "string",
+          "description": "Alasan singkat pemberian poin keaktifan.",
+          "maxLength": 240
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Tanggal pemberian poin WITA dalam format YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "awardedBy": {
+          "type": "string",
+          "description": "Pemberi poin (joe, jora, atau guru).",
+          "enum": ["joe", "jora", "guru"],
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat poin dicatat."
+        }
+      },
+      "required": [
+        "teacherId",
+        "classId",
+        "className",
+        "studentId",
+        "studentName",
+        "points",
+        "badgeId",
+        "reason",
+        "dateKey",
+        "awardedBy",
+        "createdAt"
+      ]
+    },
+    "TeachingJournal": {
+      "title": "TeachingJournal",
+      "description": "Rekap jurnal mengajar harian otomatis Pak Guru Asari mencakup kehadiran, siswa aktif, refleksi akhir, dan rencana tindak lanjut.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase Auth UID guru pemilik jurnal.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Tanggal WITA dalam format YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Label tanggal Indonesia.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "classId": {
+          "type": "string",
+          "description": "ID kelas yang diajar.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "description": "Nama kelas (mis. 7A).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Jenjang kelas SMP (7, 8, atau 9)."
+        },
+        "chapterId": {
+          "type": "string",
+          "description": "ID bab materi.",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterNumber": {
+          "type": "integer",
+          "description": "Nomor bab."
+        },
+        "chapterTitle": {
+          "type": "string",
+          "description": "Judul bab yang diajarkan.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "element": {
+          "type": "string",
+          "description": "Elemen Pendidikan Pancasila.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "attendanceSummary": {
+          "type": "object",
+          "description": "Ringkasan jumlah hadir, izin, sakit, alpha, dan total siswa."
+        },
+        "activeStudents": {
+          "type": "array",
+          "description": "Daftar ringkas siswa paling aktif hari ini (maks 12 item)."
+        },
+        "reflectionPulse": {
+          "type": "object",
+          "description": "Ringkasan pemahaman siswa hasil refleksi akhir."
+        },
+        "studentQuotes": {
+          "type": "array",
+          "description": "Kutipan refleksi singkat siswa (maks 8 item)."
+        },
+        "debateTopic": {
+          "type": "string",
+          "description": "Judul studi kasus debat JOE vs JORA bila dilaksanakan.",
+          "maxLength": 180
+        },
+        "teacherNotes": {
+          "type": "string",
+          "description": "Catatan refleksi guru.",
+          "maxLength": 1000
+        },
+        "followUpPlan": {
+          "type": "string",
+          "description": "Rencana tindak lanjut pertemuan berikutnya.",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat jurnal dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat jurnal terakhir diubah."
+        }
+      },
+      "required": [
+        "teacherId",
+        "dateKey",
+        "dateLabel",
+        "classId",
+        "className",
+        "grade",
+        "chapterId",
+        "chapterNumber",
+        "chapterTitle",
+        "element",
+        "attendanceSummary",
+        "activeStudents",
+        "reflectionPulse",
+        "studentQuotes",
+        "debateTopic",
+        "teacherNotes",
+        "followUpPlan",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FormativeAssessment": {
+      "title": "FormativeAssessment",
+      "description": "Catatan penilaian formatif (non-rapor) untuk pemetaan ketuntasan KKTP, identifikasi bagian materi yang perlu diperbaiki, dan rekomendasi tindak lanjut guru.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase Auth UID guru pencatat.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Tanggal WITA dalam format YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "classId": {
+          "type": "string",
+          "description": "ID kelas.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "description": "Nama kelas (mis. 7A).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Jenjang kelas SMP (7, 8, atau 9)."
+        },
+        "chapterId": {
+          "type": "string",
+          "description": "ID bab materi.",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chapterNumber": {
+          "type": "integer",
+          "description": "Nomor bab."
+        },
+        "chapterTitle": {
+          "type": "string",
+          "description": "Judul bab.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "element": {
+          "type": "string",
+          "description": "Elemen Pendidikan Pancasila.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "studentId": {
+          "type": "string",
+          "description": "ID siswa.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Nama siswa.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "source": {
+          "type": "string",
+          "description": "Sumber asesmen formatif.",
+          "enum": ["game_tarik_tambang", "game_panjat_pinang", "game_makan_kerupuk", "game_balap_karung", "game_gebuk_bantal", "game_dayung_perahu", "game_balap_egrang", "game_kelereng_sendok", "game_paku_botol", "game_balap_bakiak", "kuis_singkat", "tanya_jawab", "diskusi_kelompok", "refleksi", "observasi"],
+          "maxLength": 32
+        },
+        "kktpLevel": {
+          "type": "string",
+          "description": "Level ketercapaian KKTP Kurikulum Merdeka.",
+          "enum": ["perlu_bimbingan", "cukup", "baik", "sangat_baik"],
+          "maxLength": 24
+        },
+        "isTuntas": {
+          "type": "boolean",
+          "description": "Status ketuntasan sementara siswa pada pertemuan tersebut."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Jumlah jawaban benar (0-20)."
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total butir soal (0-20)."
+        },
+        "scorePercent": {
+          "type": "integer",
+          "description": "Persentase penguasaan diagnostik 0-100 (tidak masuk rapor)."
+        },
+        "weakIndicators": {
+          "type": "array",
+          "description": "Daftar indikator/sub-materi yang perlu diperbaiki (maks 6)."
+        },
+        "strongIndicators": {
+          "type": "array",
+          "description": "Daftar indikator yang dikuasai dengan baik (maks 6)."
+        },
+        "observationNotes": {
+          "type": "string",
+          "description": "Catatan observasi singkat guru.",
+          "maxLength": 400
+        },
+        "recommendedAction": {
+          "type": "string",
+          "description": "Rekomendasi tindakan guru untuk pertemuan berikutnya.",
+          "maxLength": 400
+        },
+        "recordedBy": {
+          "type": "string",
+          "description": "Asal pencatatan.",
+          "enum": ["otomatis_game", "guru", "joe", "jora"],
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat catatan dibuat."
+        }
+      },
+      "required": [
+        "teacherId",
+        "dateKey",
+        "classId",
+        "className",
+        "grade",
+        "chapterId",
+        "chapterNumber",
+        "chapterTitle",
+        "element",
+        "studentId",
+        "studentName",
+        "source",
+        "kktpLevel",
+        "isTuntas",
+        "correctCount",
+        "totalQuestions",
+        "scorePercent",
+        "weakIndicators",
+        "strongIndicators",
+        "observationNotes",
+        "recommendedAction",
+        "recordedBy",
+        "createdAt"
+      ]
+    },
+    "SummativeAssessment": {
+      "title": "SummativeAssessment",
+      "description": "Data nilai sumatif per siswa per semester (Ulangan Akhir Bab, Proyek Besar, Portofolio, Unjuk Kerja, SAS/SAT) untuk pengolahan Nilai Akhir Rapor & e-Rapor.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "description": "Firebase Auth UID guru pemilik leger.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "description": "ID kelas.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "className": {
+          "type": "string",
+          "description": "Nama kelas.",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "grade": {
+          "type": "integer",
+          "description": "Jenjang kelas SMP (7, 8, atau 9)."
+        },
+        "semester": {
+          "type": "integer",
+          "description": "Semester (1 atau 2)."
+        },
+        "academicYear": {
+          "type": "string",
+          "description": "Tahun ajaran (mis. 2025/2026).",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "studentId": {
+          "type": "string",
+          "description": "ID siswa.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Nama lengkap siswa.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "chapterScores": {
+          "type": "object",
+          "description": "Peta chapterId ke nilai Sumatif Lingkup Materi 0-100 (maks 10 bab)."
+        },
+        "projectScore": {
+          "type": "integer",
+          "description": "Nilai Proyek Besar 0-100 atau -1 bila belum dinilai."
+        },
+        "portfolioScore": {
+          "type": "integer",
+          "description": "Nilai Portofolio 0-100 atau -1 bila belum dinilai."
+        },
+        "performanceScore": {
+          "type": "integer",
+          "description": "Nilai Unjuk Kerja 0-100 atau -1 bila belum dinilai."
+        },
+        "sasScore": {
+          "type": "integer",
+          "description": "Nilai SAS/SAT 0-100 atau -1 bila belum dinilai."
+        },
+        "customDescription": {
+          "type": "string",
+          "description": "Deskripsi capaian e-Rapor kustom guru (maks 500 karakter).",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat dibuat."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp server saat terakhir diubah."
+        }
+      },
+      "required": [
+        "teacherId",
+        "classId",
+        "className",
+        "grade",
+        "semester",
+        "academicYear",
+        "studentId",
+        "studentName",
+        "chapterScores",
+        "projectScore",
+        "portfolioScore",
+        "performanceScore",
+        "sasScore",
+        "customDescription",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentPortal": {
+      "title": "StudentPortal",
+      "description": "Snapshot capaian belajar murid SMPN 2 BIAU yang diakses menggunakan kode acak rahasia B2U-XXXXXX.",
+      "type": "object",
+      "properties": {
+        "accessCode": {
+          "type": "string",
+          "description": "Kode rahasia acak murid format B2U-XXXXXX.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^B2U-[A-HJ-NP-Z2-9]{6}$"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "academicYear": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "activeSemester": { "type": "string", "enum": ["Ganjil", "Genap"], "maxLength": 10 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "grade": { "type": "integer" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentNumber": { "type": "integer" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "snapshotJson": { "type": "string", "maxLength": 16000 },
+        "autoTeacherNote": { "type": "string", "maxLength": 600 },
+        "customTeacherNote": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "accessCode",
+        "teacherId",
+        "schoolName",
+        "teacherName",
+        "academicYear",
+        "activeSemester",
+        "classId",
+        "className",
+        "grade",
+        "studentId",
+        "studentNumber",
+        "studentName",
+        "snapshotJson",
+        "autoTeacherNote",
+        "customTeacherNote",
+        "updatedAt"
+      ]
+    },
+    "SummativeExamSession": {
+      "title": "SummativeExamSession",
+      "description": "Sesi Ujian Sumatif QR Code (SLM Akhir Bab atau SAS Semester) untuk kelas SMPN 2 BIAU.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[A-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "grade": { "type": "integer" },
+        "semester": { "type": "integer" },
+        "examType": { "type": "string", "enum": ["slm", "sas"], "maxLength": 8 },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterIds": { "type": "array" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "questionCount": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "antiCheatNote": { "type": "string", "maxLength": 260 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "teacherId",
+        "classId",
+        "className",
+        "grade",
+        "semester",
+        "examType",
+        "chapterId",
+        "chapterIds",
+        "title",
+        "questionCount",
+        "durationMinutes",
+        "isActive",
+        "antiCheatNote",
+        "createdAt"
+      ]
+    },
+    "SummativeExamSubmission": {
+      "title": "SummativeExamSubmission",
+      "description": "Hasil pengerjaan Ujian Sumatif QR oleh murid yang terekam otomatis untuk disinkronkan ke Buku Nilai.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[A-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "grade": { "type": "integer" },
+        "semester": { "type": "integer" },
+        "examType": { "type": "string", "enum": ["slm", "sas"], "maxLength": 8 },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accessCode": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^B2U-[A-HJ-NP-Z2-9]{6}$" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "scorePercent": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "syncedToGradebook": { "type": "boolean" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "sessionId",
+        "teacherId",
+        "classId",
+        "className",
+        "grade",
+        "semester",
+        "examType",
+        "chapterId",
+        "studentId",
+        "studentName",
+        "accessCode",
+        "correctCount",
+        "totalQuestions",
+        "scorePercent",
+        "durationSeconds",
+        "syncedToGradebook",
+        "submittedAt"
+      ]
+    },
+    "StudentTaskSubmission": {
+      "title": "StudentTaskSubmission",
+      "description": "Kiriman tugas Proyek Besar, Portofolio, atau Unjuk Kerja murid beserta penilaian Rubrik 1-Klik guru.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "grade": { "type": "integer" },
+        "semester": { "type": "integer" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accessCode": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^B2U-[A-HJ-NP-Z2-9]{6}$" },
+        "category": { "type": "string", "enum": ["proyek", "portofolio", "unjuk_kerja"], "maxLength": 20 },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chapterNumber": { "type": "integer" },
+        "chapterTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "imageDataUrl": { "type": "string", "maxLength": 140000 },
+        "externalLink": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["submitted", "graded"], "maxLength": 16 },
+        "rubricLevel": { "type": "string", "enum": ["", "kurang", "cukup", "baik", "sangat_baik"], "maxLength": 20 },
+        "score": { "type": "integer" },
+        "teacherFeedback": { "type": "string", "maxLength": 360 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "gradedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": [
+        "teacherId",
+        "classId",
+        "className",
+        "grade",
+        "semester",
+        "studentId",
+        "studentName",
+        "accessCode",
+        "category",
+        "chapterId",
+        "chapterNumber",
+        "chapterTitle",
+        "title",
+        "description",
+        "imageDataUrl",
+        "externalLink",
+        "status",
+        "rubricLevel",
+        "score",
+        "teacherFeedback",
+        "submittedAt",
+        "gradedAt"
+      ]
+    },
+    "InspirationPost": {
+      "title": "InspirationPost",
+      "description": "Postingan sosial berbagi inspirasi belajar, karya proyek, dan refleksi Pancasila murid SMPN 2 BIAU.",
+      "type": "object",
+      "properties": {
+        "authorCode": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "authorRole": { "type": "string", "enum": ["murid", "guru"], "maxLength": 10 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "grade": { "type": "integer" },
+        "category": { "type": "string", "enum": ["karya_proyek", "tips_belajar", "refleksi_pancasila", "motivasi"], "maxLength": 24 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "imageDataUrl": { "type": "string", "maxLength": 140000 },
+        "likeCount": { "type": "integer" },
+        "likedByCodes": { "type": "array" },
+        "commentCount": { "type": "integer" },
+        "isPinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorCode",
+        "authorName",
+        "authorRole",
+        "className",
+        "grade",
+        "category",
+        "title",
+        "content",
+        "imageDataUrl",
+        "likeCount",
+        "likedByCodes",
+        "commentCount",
+        "isPinned",
+        "createdAt"
+      ]
+    },
+    "InspirationComment": {
+      "title": "InspirationComment",
+      "description": "Komentar positif antar murid dan guru pada postingan Dashboard Inspirasi.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorCode": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "authorRole": { "type": "string", "enum": ["murid", "guru"], "maxLength": 10 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "postId",
+        "authorCode",
+        "authorName",
+        "authorRole",
+        "className",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/teachingSessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/TeachingSession"
+      },
+      "description": "Koleksi riwayat sesi mengajar pribadi milik guru terautentikasi."
+    },
+    "/adminSettings/{teacherId}": {
+      "schema": {
+        "$ref": "#/entities/AdminSchoolSettings"
+      },
+      "description": "Dokumen pengaturan profil sekolah dan preferensi dashboard admin Pak Guru Asari."
+    },
+    "/classRosters/{rosterDocId}": {
+      "schema": {
+        "$ref": "#/entities/ClassRoster"
+      },
+      "description": "Koleksi daftar kelas dan nama siswa milik guru terautentikasi."
+    },
+    "/attendanceRecords/{recordDocId}": {
+      "schema": {
+        "$ref": "#/entities/AttendanceRecord"
+      },
+      "description": "Koleksi rekap presensi harian siswa per kelas berdasarkan tanggal WITA Sulawesi Tengah."
+    },
+    "/characterPointEvents/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/CharacterPointEvent"
+      },
+      "description": "Koleksi poin keaktifan dan lencana karakter Pancasila siswa milik guru terautentikasi."
+    },
+    "/teachingJournals/{journalId}": {
+      "schema": {
+        "$ref": "#/entities/TeachingJournal"
+      },
+      "description": "Koleksi jurnal mengajar harian otomatis milik guru terautentikasi."
+    },
+    "/formativeAssessments/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/FormativeAssessment"
+      },
+      "description": "Koleksi catatan penilaian formatif (non-rapor) milik guru terautentikasi."
+    },
+    "/summativeAssessments/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/SummativeAssessment"
+      },
+      "description": "Koleksi leger nilai sumatif per siswa per semester untuk Nilai Akhir Rapor."
+    },
+    "/studentPortals/{accessCode}": {
+      "schema": {
+        "$ref": "#/entities/StudentPortal"
+      },
+      "description": "Dokumen snapshot capaian belajar tiap murid yang dibuka dengan kode acak rahasia B2U-XXXXXX."
+    },
+    "/examSessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/SummativeExamSession"
+      },
+      "description": "Koleksi sesi Ujian Sumatif QR Code (SLM & SAS) yang dibuka guru."
+    },
+    "/examSubmissions/{submissionId}": {
+      "schema": {
+        "$ref": "#/entities/SummativeExamSubmission"
+      },
+      "description": "Koleksi hasil nilai Ujian Sumatif QR murid (1 dokumen per murid per sesi)."
+    },
+    "/studentTasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/StudentTaskSubmission"
+      },
+      "description": "Koleksi kiriman tugas Proyek, Portofolio, & Unjuk Kerja murid beserta penilaian Rubrik 1-Klik guru."
+    },
+    "/inspirationPosts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/InspirationPost"
+      },
+      "description": "Koleksi postingan sosial Dashboard Inspirasi Murid SMPN 2 BIAU."
+    },
+    "/inspirationPosts/{postId}/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/InspirationComment"
+      },
+      "description": "Subkoleksi komentar positif pada postingan Dashboard Inspirasi."
+    }
+  }
+}

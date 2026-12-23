@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* ==================== MODE SIANG (DAYLIGHT THEME) POLISH ==================== */
+html[data-theme="day"] body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html[data-theme="day"] ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+}
+
+html[data-theme="day"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.6);
+}
+
+/* Custom sleek scrollbar for modals, drawers, and slides */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+@keyframes musicParticleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.55) rotate(-14deg);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 12px), -68px, 0) scale(1.08) rotate(var(--spin-deg, 28deg));
+  }
+}
+
+.music-particle {
+  animation: musicParticleRise var(--dur, 2.8s) ease-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes comicPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.84);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.comic-bubble-pop {
+  animation: comicPopIn 0.34s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+@keyframes attendanceCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(20px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.attendance-card-enter {
+  animation: attendanceCardEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes attendanceRecapEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.attendance-recap-enter {
+  animation: attendanceRecapEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==================== JOE & JORA ORBITAL SONGKET LOADER ==================== */
+@keyframes jjSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jjSpinCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes jjFloatEmblem {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.03);
+  }
+}
+
+@keyframes jjWavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes jjShimmerSlide {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+.jj-spin-slow {
+  animation: jjSpinCw 11s linear infinite;
+  will-change: transform;
+}
+
+.jj-spin-reverse {
+  animation: jjSpinCcw 2.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.jj-spin-medium {
+  animation: jjSpinCw 5.5s linear infinite;
+  will-change: transform;
+}
+
+.jj-float-emblem {
+  animation: jjFloatEmblem 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.jj-wave-bar {
+  animation: jjWavePulse 1.05s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.jj-shimmer-bar {
+  animation: jjShimmerSlide 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jj-spin-slow,
+  .jj-spin-reverse,
+  .jj-spin-medium,
+  .jj-float-emblem,
+  .jj-wave-bar,
+  .jj-shimmer-bar {
+    animation: none;
+  }
+}
+
+/* ==================== PRINT-ONLY A4 DOCUMENT SHEET ==================== */
+#pak-guru-print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    height: auto !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.pak-guru-printing #root {
+    display: none !important;
+  }
+
+  body.pak-guru-printing #pak-guru-print-sheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.45 !important;
+  }
+}
+
