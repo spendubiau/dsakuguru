@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpenCheck,
@@ -9,9 +9,10 @@ import {
   GraduationCap,
   KeyRound,
   Loader2,
+  Menu,
   Moon,
   ShieldCheck,
-  Smartphone,
+  Sparkles,
   Sun,
   Volume2,
   VolumeX,
@@ -79,6 +80,8 @@ export const PortalGatewayScreen: React.FC<PortalGatewayScreenProps> = ({
   const [showStudentModal, setShowStudentModal] = useState(Boolean(pendingExamId));
   const [showVoiceGateModal, setShowVoiceGateModal] = useState(false);
   const [showDSakuModal, setShowDSakuModal] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuContainerRef = useRef<HTMLDivElement | null>(null);
   const [dSakuCopied, setDSakuCopied] = useState<boolean>(false);
   const [greetSignal, setGreetSignal] = useState(0);
   const [robotAudioState, setRobotAudioState] = useState({
@@ -91,6 +94,27 @@ export const PortalGatewayScreen: React.FC<PortalGatewayScreenProps> = ({
       setShowStudentModal(true);
     }
   }, [pendingExamId]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handlePointerDown = (ev: MouseEvent | TouchEvent) => {
+      const target = ev.target as Node | null;
+      if (menuContainerRef.current && target && !menuContainerRef.current.contains(target)) {
+        setIsMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setIsMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMenuOpen]);
 
   const parsedDSakuLinks = useMemo(
     () => parseGoogleDriveDownloadLinks(DEFAULT_DSAKU_DRIVE_URL),
@@ -183,14 +207,14 @@ export const PortalGatewayScreen: React.FC<PortalGatewayScreenProps> = ({
             : 'bg-[#171412] border-[#2C2520]'
         }`}
       >
-        <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
-          {/* Desktop / Primary Row */}
-          <div className="h-16 sm:h-[72px] flex items-center justify-between gap-4 lg:gap-8">
-            {/* Zone 1: Minimal Architectural Emblem + Serif Wordmark */}
+        <div className="w-full max-w-[1280px] mx-auto px-3.5 sm:px-6 lg:px-10">
+          {/* Clean Single-Row Header on ALL Screen Sizes */}
+          <div className="h-16 sm:h-[72px] flex items-center justify-between gap-2 sm:gap-6">
+            {/* Left: Minimal Architectural Emblem + Serif Wordmark */}
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="flex items-center gap-2.5 shrink-0 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B3B13] rounded"
+              className="flex items-center gap-2 sm:gap-2.5 shrink-0 cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B3B13] rounded"
             >
               <svg
                 viewBox="0 0 28 28"
@@ -207,7 +231,7 @@ export const PortalGatewayScreen: React.FC<PortalGatewayScreenProps> = ({
                 <path d="M14 13l3 3-3 3-3-3z" />
               </svg>
               <span
-                className={`text-lg sm:text-[21px] font-semibold tracking-tight whitespace-nowrap ${
+                className={`text-[17px] sm:text-[21px] font-semibold tracking-tight whitespace-nowrap ${
                   isDay ? 'text-[#1B1917]' : 'text-[#F6F0E6]'
                 }`}
                 style={{ fontFamily: 'var(--font-editorial)' }}
@@ -216,85 +240,8 @@ export const PortalGatewayScreen: React.FC<PortalGatewayScreenProps> = ({
               </span>
             </button>
 
-            {/* Zone 2: Clean Single-Line Nav Links (Ruang Murid, Inspirasi, Guru strictly in top bar) */}
-            <nav
-              aria-label="Navigasi Portal Utama"
-              className="hidden md:flex items-center gap-7 lg:gap-9 text-[15px] font-medium"
-            >
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className={`relative py-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                  isDay ? 'text-[#7B3B13] font-semibold' : 'text-[#E3AE7E] font-semibold'
-                }`}
-              >
-                Beranda
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] ${
-                    isDay ? 'bg-[#7B3B13]' : 'bg-[#D99B66]'
-                  }`}
-                />
-              </button>
-              <button
-                type="button"
-                data-suppress-portal-greet="true"
-                onClick={() => {
-                  setStudentError(null);
-                  setShowStudentModal(true);
-                }}
-                className={`py-1 whitespace-nowrap shrink-0 cursor-pointer border-b-2 border-transparent transition-colors ${
-                  isDay
-                    ? 'text-[#3A3530] hover:text-[#7B3B13] hover:border-[#C5B39B]'
-                    : 'text-[#CFC5B7] hover:text-[#E3AE7E] hover:border-[#6B482C]'
-                }`}
-              >
-                Ruang Murid
-              </button>
-              <button
-                type="button"
-                data-suppress-portal-greet="true"
-                onClick={onOpenPublicInspiration}
-                className={`py-1 whitespace-nowrap shrink-0 cursor-pointer border-b-2 border-transparent transition-colors ${
-                  isDay
-                    ? 'text-[#3A3530] hover:text-[#7B3B13] hover:border-[#C5B39B]'
-                    : 'text-[#CFC5B7] hover:text-[#E3AE7E] hover:border-[#6B482C]'
-                }`}
-              >
-                Inspirasi
-              </button>
-              <button
-                type="button"
-                data-suppress-portal-greet="true"
-                onClick={handleSelectTeacherRoom}
-                className={`py-1 whitespace-nowrap shrink-0 cursor-pointer border-b-2 border-transparent transition-colors ${
-                  isDay
-                    ? 'text-[#3A3530] hover:text-[#7B3B13] hover:border-[#C5B39B]'
-                    : 'text-[#CFC5B7] hover:text-[#E3AE7E] hover:border-[#6B482C]'
-                }`}
-              >
-                Guru
-              </button>
-            </nav>
-
-            {/* Zone 3: Download App + Day/Night Icon + Primary Action */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-              <button
-                type="button"
-                data-suppress-portal-greet="true"
-                onClick={() => setShowDSakuModal(true)}
-                aria-label="Unduh Aplikasi D'Saku Guru"
-                title="Unduh Aplikasi D'Saku Guru melalui Google Drive"
-                className={`inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-lg border text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                  isDay
-                    ? 'bg-[#F3ECE1] hover:bg-[#EAE0D1] border-[#D4C7B4] text-[#5C2B0E]'
-                    : 'bg-[#241E19] hover:bg-[#2F2720] border-[#44382E] text-[#E6D6C1]'
-                }`}
-              >
-                <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" />
-                <span className="hidden sm:inline">Unduh App</span>
-              </button>
-
+            {/* Right: Day/Night Icon + Icon-Only Menu Button */}
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setThemeMode(isDay ? 'night' : 'day')}
@@ -309,84 +256,152 @@ export const PortalGatewayScreen: React.FC<PortalGatewayScreenProps> = ({
                 {isDay ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
               </button>
 
-              {onOpenTeacherRemote && (
+              <div ref={menuContainerRef} className="relative">
                 <button
                   type="button"
                   data-suppress-portal-greet="true"
-                  onClick={onOpenTeacherRemote}
-                  aria-label="Remote HP Kontrol Papan Interaktif"
-                  title="Remote HP untuk Kontrol Papan Interaktif"
-                  className={`inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-4 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-xs ${
-                    isDay
-                      ? 'bg-[#7B3B13] hover:bg-[#642F0E] text-[#FDFBF7]'
-                      : 'bg-[#9A5020] hover:bg-[#B25E28] text-[#FDFBF7]'
+                  onClick={() => setIsMenuOpen((prev) => !prev)}
+                  aria-expanded={isMenuOpen}
+                  aria-haspopup="menu"
+                  aria-label="Buka daftar menu portal"
+                  title="Menu Portal"
+                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg border flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+                    isMenuOpen
+                      ? isDay
+                        ? 'bg-[#7B3B13] border-[#7B3B13] text-[#FDFBF7]'
+                        : 'bg-[#9A5020] border-[#9A5020] text-[#FDFBF7]'
+                      : isDay
+                      ? 'bg-[#FDFBF7] hover:bg-[#F3ECE1] border-[#D4C7B4] text-[#4A250C]'
+                      : 'bg-[#241E19] hover:bg-[#2F2720] border-[#44382E] text-[#F2E6D6]'
                   }`}
                 >
-                  <Smartphone className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" />
-                  <span className="hidden sm:inline">Remote HP</span>
+                  {isMenuOpen ? (
+                    <X className="w-4.5 h-4.5 shrink-0" />
+                  ) : (
+                    <Menu className="w-4.5 h-4.5 shrink-0" />
+                  )}
                 </button>
-              )}
+
+                {isMenuOpen && (
+                  <div
+                    role="menu"
+                    aria-label="Daftar Menu Portal"
+                    className={`absolute right-0 mt-2 w-64 rounded-xl border shadow-xl py-1.5 z-50 ${
+                      isDay
+                        ? 'bg-[#FDFBF7] border-[#E0D6C6] text-[#1B1917]'
+                        : 'bg-[#1A1613] border-[#382F27] text-[#F5EFE6]'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-suppress-portal-greet="true"
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        handleSelectTeacherRoom();
+                      }}
+                      className={`w-full px-3.5 py-2.5 flex items-center gap-3 text-left cursor-pointer transition-colors ${
+                        isDay ? 'hover:bg-[#F3ECE1]' : 'hover:bg-[#28211B]'
+                      }`}
+                    >
+                      <span
+                        className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
+                          isDay
+                            ? 'bg-[#F7F3EB] border-[#DDD2C1] text-[#7B3B13]'
+                            : 'bg-[#241E19] border-[#44382E] text-[#D99B66]'
+                        }`}
+                      >
+                        <ShieldCheck className="w-4 h-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold leading-tight">
+                          Ruang Guru
+                        </span>
+                        <span
+                          className={`block text-[11px] truncate ${
+                            isDay ? 'text-[#6B6258]' : 'text-[#A89B8D]'
+                          }`}
+                        >
+                          Kelola kelas &amp; verifikasi sandi
+                        </span>
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-suppress-portal-greet="true"
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        setStudentError(null);
+                        setShowStudentModal(true);
+                      }}
+                      className={`w-full px-3.5 py-2.5 flex items-center gap-3 text-left cursor-pointer transition-colors ${
+                        isDay ? 'hover:bg-[#F3ECE1]' : 'hover:bg-[#28211B]'
+                      }`}
+                    >
+                      <span
+                        className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
+                          isDay
+                            ? 'bg-[#F7F3EB] border-[#DDD2C1] text-[#7B3B13]'
+                            : 'bg-[#241E19] border-[#44382E] text-[#D99B66]'
+                        }`}
+                      >
+                        <GraduationCap className="w-4 h-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold leading-tight">
+                          Ruang Murid
+                        </span>
+                        <span
+                          className={`block text-[11px] truncate ${
+                            isDay ? 'text-[#6B6258]' : 'text-[#A89B8D]'
+                          }`}
+                        >
+                          Kode kartu 3D, ujian QR &amp; tugas
+                        </span>
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-suppress-portal-greet="true"
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        onOpenPublicInspiration();
+                      }}
+                      className={`w-full px-3.5 py-2.5 flex items-center gap-3 text-left cursor-pointer transition-colors ${
+                        isDay ? 'hover:bg-[#F3ECE1]' : 'hover:bg-[#28211B]'
+                      }`}
+                    >
+                      <span
+                        className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
+                          isDay
+                            ? 'bg-[#F7F3EB] border-[#DDD2C1] text-[#7B3B13]'
+                            : 'bg-[#241E19] border-[#44382E] text-[#D99B66]'
+                        }`}
+                      >
+                        <Sparkles className="w-4 h-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold leading-tight">
+                          Ruang Inspirasi
+                        </span>
+                        <span
+                          className={`block text-[11px] truncate ${
+                            isDay ? 'text-[#6B6258]' : 'text-[#A89B8D]'
+                          }`}
+                        >
+                          Galeri karya &amp; refleksi murid
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-
-          {/* Mobile Even 4-Column Portal Access Row (strictly inside top header) */}
-          <nav
-            aria-label="Navigasi Portal Mobile"
-            className={`md:hidden grid grid-cols-4 gap-1 border-t text-[12px] sm:text-[13px] font-medium ${
-              isDay ? 'border-[#EFE8DC]' : 'border-[#25201B]'
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className={`min-h-[42px] px-1 flex items-center justify-center whitespace-nowrap cursor-pointer border-b-2 transition-colors ${
-                isDay
-                  ? 'text-[#7B3B13] border-[#7B3B13] font-semibold'
-                  : 'text-[#E3AE7E] border-[#D99B66] font-semibold'
-              }`}
-            >
-              Beranda
-            </button>
-            <button
-              type="button"
-              data-suppress-portal-greet="true"
-              onClick={() => {
-                setStudentError(null);
-                setShowStudentModal(true);
-              }}
-              className={`min-h-[42px] px-1 flex items-center justify-center whitespace-nowrap cursor-pointer border-b-2 border-transparent transition-colors ${
-                isDay
-                  ? 'text-[#3A3530] hover:text-[#7B3B13]'
-                  : 'text-[#CFC5B7] hover:text-[#E3AE7E]'
-              }`}
-            >
-              Ruang Murid
-            </button>
-            <button
-              type="button"
-              data-suppress-portal-greet="true"
-              onClick={onOpenPublicInspiration}
-              className={`min-h-[42px] px-1 flex items-center justify-center whitespace-nowrap cursor-pointer border-b-2 border-transparent transition-colors ${
-                isDay
-                  ? 'text-[#3A3530] hover:text-[#7B3B13]'
-                  : 'text-[#CFC5B7] hover:text-[#E3AE7E]'
-              }`}
-            >
-              Inspirasi
-            </button>
-            <button
-              type="button"
-              data-suppress-portal-greet="true"
-              onClick={handleSelectTeacherRoom}
-              className={`min-h-[42px] px-1 flex items-center justify-center whitespace-nowrap cursor-pointer border-b-2 border-transparent transition-colors ${
-                isDay
-                  ? 'text-[#3A3530] hover:text-[#7B3B13]'
-                  : 'text-[#CFC5B7] hover:text-[#E3AE7E]'
-              }`}
-            >
-              Guru
-            </button>
-          </nav>
         </div>
       </header>
 
