@@ -3,14 +3,14 @@
  * on the initial Portal Gateway screen.
  */
 
-const DSAKU_DRIVE_URL_STORAGE_KEY = 'dsaku_guru_google_drive_url_v2';
+const DSAKU_DRIVE_URL_STORAGE_KEY = 'dsaku_guru_google_drive_url_v3';
 
 /**
  * Default Google Drive share URL embedded permanently for all visitors
- * (Aplikasi D'Saku Guru APK — File ID: 1rDBFQAnxeWYWhp3IivCLFfw9VPtJphMy).
+ * (Aplikasi D'Saku Guru APK — File ID: 1fK0fWz6Lrjg2RXGJpi26XA-8BY2-tMEz).
  */
 export const DEFAULT_DSAKU_DRIVE_URL =
-  'https://drive.google.com/file/d/1rDBFQAnxeWYWhp3IivCLFfw9VPtJphMy/view?usp=sharing';
+  'https://drive.google.com/file/d/1fK0fWz6Lrjg2RXGJpi26XA-8BY2-tMEz/view?usp=sharing';
 
 export interface ParsedDriveDownload {
   isValid: boolean;
